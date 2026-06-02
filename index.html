@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rise Wise Móveis Planejados - Transformamos madeira em ambientes incríveis. Móveis sob medida com qualidade premium.">
+    <title>Rise Wise Móveis Planejados | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B00',
+                        'primary-dark': '#CC5500',
+                        'primary-light': '#FF8C33',
+                        dark: '#111111',
+                        'dark-2': '#1E1E1E',
+                        'dark-3': '#2A2A2A',
+                        gold: '#D4A843',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: #111111; color: #fff; overflow-x: hidden; }
+
+        #loading-screen { position: fixed; inset: 0; z-index: 9999; background: #111; display: flex; align-items: center; justify-content: center; flex-direction: column; transition: opacity .6s, visibility .6s; }
+        #loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-bar { width: 200px; height: 3px; background: #2A2A2A; border-radius: 10px; margin-top: 24px; overflow: hidden; }
+        .loader-bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #FF6B00, #D4A843); border-radius: 10px; animation: loadBar 2s ease-in-out forwards; }
+        @keyframes loadBar { to { width: 100%; } }
+
+        .fade-up { opacity: 0; transform: translateY(40px); transition: opacity .7s, transform .7s; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        .fade-left { opacity: 0; transform: translateX(-40px); transition: opacity .7s, transform .7s; }
+        .fade-left.visible { opacity: 1; transform: translateX(0); }
+        .fade-right { opacity: 0; transform: translateX(40px); transition: opacity .7s, transform .7s; }
+        .fade-right.visible { opacity: 1; transform: translateX(0); }
+        .scale-in { opacity: 0; transform: scale(.92); transition: opacity .6s, transform .6s; }
+        .scale-in.visible { opacity: 1; transform: scale(1); }
+
+        .glass { background: rgba(30,30,30,.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.08); }
+        .glass-light { background: rgba(255,255,255,.04); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.06); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: #FF6B00; border-radius: 10px; }
+
+        .hero-overlay { background: linear-gradient(135deg, rgba(17,17,17,.93) 0%, rgba(17,17,17,.7) 50%, rgba(255,107,0,.12) 100%); }
+
+        .btn-primary { background: linear-gradient(135deg, #FF6B00, #CC5500); box-shadow: 0 4px 20px rgba(255,107,0,.3); transition: all .3s; }
+        .btn-primary:hover { box-shadow: 0 6px 30px rgba(255,107,0,.5); transform: translateY(-2px); }
+        .btn-outline { border: 2px solid rgba(255,107,0,.5); transition: all .3s; }
+        .btn-outline:hover { background: rgba(255,107,0,.1); border-color: #FF6B00; transform: translateY(-2px); }
+
+        .service-card { transition: all .4s; border: 1px solid rgba(255,255,255,.06); }
+        .service-card:hover { transform: translateY(-8px); border-color: rgba(255,107,0,.3); box-shadow: 0 20px 40px rgba(255,107,0,.08); }
+        .service-card:hover .service-icon { background: linear-gradient(135deg, #FF6B00, #CC5500); transform: scale(1.1); }
+        .service-icon { transition: all .4s; }
+
+        .gold-line { width: 60px; height: 3px; background: linear-gradient(90deg, #FF6B00, #D4A843); border-radius: 2px; }
+
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: #FF6B00; transition: width .3s; }
+        .nav-link:hover::after { width: 100%; }
+        .nav-active { color: #FF6B00 !important; }
+        .nav-active::after { width: 100% !important; }
+
+        .floating-shape { position: absolute; border-radius: 50%; animation: float 8s ease-in-out infinite; }
+        @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+
+        .whatsapp-btn { animation: whatsappPulse 2s ease-in-out infinite; }
+        @keyframes whatsappPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(37,211,102,.5); } 50% { box-shadow: 0 0 0 15px rgba(37,211,102,0); } }
+
+        .section-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,107,0,.3), transparent); }
+
+        .gallery-item { overflow: hidden; cursor: pointer; position: relative; transition: all .4s; }
+        .gallery-item:hover { transform: scale(1.02); }
+        .gallery-item img { transition: transform .6s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(17,17,17,.9) 0%, transparent 60%); opacity: 0; transition: opacity .4s; display: flex; align-items: flex-end; padding: 24px; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        .counter { display: inline-block; }
+    </style>
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loading-screen">
+    <div class="font-poppins font-800 text-2xl text-primary tracking-tight">RISE WISE</div>
+    <p class="text-xs tracking-[.2em] uppercase text-gray-500 mt-1">Móveis Planejados</p>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- Nav -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" style="background:transparent;">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-gold flex items-center justify-center">
+                <iconify-icon icon="lucide:home" width="20" style="color:#fff"></iconify-icon>
+            </div>
+            <div>
+                <span class="font-poppins font-800 text-xl text-white tracking-tight">RISE WISE</span>
+                <span class="block text-[10px] tracking-[.2em] uppercase text-primary font-medium -mt-1">Móveis Planejados</span>
+            </div>
+        </a>
+        <div class="hidden lg:flex items-center gap-8">
+            <a href="index.html" class="nav-link nav-active text-sm font-medium text-gray-300 hover:text-primary transition-colors">Home</a>
+            <a href="sobre.html" class="nav-link text-sm font-medium text-gray-300 hover:text-primary transition-colors">Sobre</a>
+            <a href="servicos.html" class="nav-link text-sm font-medium text-gray-300 hover:text-primary transition-colors">Serviços</a>
+            <a href="projetos.html" class="nav-link text-sm font-medium text-gray-300 hover:text-primary transition-colors">Projetos</a>
+            <a href="contato.html" class="btn-primary text-white px-6 py-2.5 rounded-full text-sm font-semibold">Solicitar Orçamento</a>
+        </div>
+        <button id="mobile-toggle" class="lg:hidden text-white p-2" aria-label="Menu">
+            <iconify-icon icon="lucide:menu" width="28"></iconify-icon>
+        </button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden glass" style="border-top:1px solid rgba(255,255,255,.06)">
+        <div class="px-6 py-6 flex flex-col gap-4">
+            <a href="index.html" class="text-primary py-2 font-medium">Home</a>
+            <a href="sobre.html" class="text-gray-300 hover:text-primary py-2">Sobre</a>
+            <a href="servicos.html" class="text-gray-300 hover:text-primary py-2">Serviços</a>
+            <a href="projetos.html" class="text-gray-300 hover:text-primary py-2">Projetos</a>
+            <a href="contato.html" class="btn-primary text-white px-6 py-3 rounded-full text-sm font-semibold text-center mt-2">Solicitar Orçamento</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+    <img src="https://picsum.photos/seed/carpentry-workshop-wood/1920/1080.jpg" alt="Oficina Rise Wise" class="absolute inset-0 w-full h-full object-cover">
+    <div class="hero-overlay absolute inset-0"></div>
+    <div class="floating-shape w-64 h-64 border border-primary/10 top-20 -right-20"></div>
+    <div class="floating-shape w-40 h-40 border border-gold/10 bottom-40 left-10" style="animation-delay:3s"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20 w-full">
+        <div class="max-w-3xl">
+            <div class="fade-up" style="transition-delay:.2s">
+                <div class="inline-flex items-center gap-2 glass-light rounded-full px-5 py-2 mb-8">
+                    <div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+                    <span class="text-sm font-medium text-gray-300">Mini Fábrica de Móveis Planejados</span>
+                </div>
+            </div>
+            <h1 class="font-poppins font-800 text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight mb-6 fade-up" style="transition-delay:.4s">
+                Transformamos<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-gold">Madeira</span> em Ambientes<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold to-primary-light">Incríveis</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-400 font-light leading-relaxed mb-10 max-w-xl fade-up" style="transition-delay:.6s">
+                Projetamos e fabricamos móveis sob medida com qualidade, precisão e acabamento profissional para residências e empresas.
+            </p>
+            <div class="flex flex-wrap gap-4 fade-up" style="transition-delay:.8s">
+                <a href="contato.html" class="btn-primary text-white px-8 py-4 rounded-full font-semibold text-lg inline-flex items-center gap-2">
+                    <iconify-icon icon="lucide:message-square" width="20"></iconify-icon> Solicitar Orçamento
+                </a>
+                <a href="projetos.html" class="btn-outline text-primary px-8 py-4 rounded-full font-semibold text-lg inline-flex items-center gap-2">
+                    <iconify-icon icon="lucide:eye" width="20"></iconify-icon> Ver Projetos
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="flex flex-wrap gap-8 md:gap-16 mt-16 fade-up" style="transition-delay:1s">
+                <div>
+                    <div class="font-poppins font-800 text-3xl md:text-4xl text-primary"><span class="counter" data-target="500">0</span>+</div>
+                    <div class="text-sm text-gray-500 mt-1">Projetos Realizados</div>
+                </div>
+                <div>
+                    <div class="font-poppins font-800 text-3xl md:text-4xl text-primary"><span class="counter" data-target="10">0</span>+</div>
+                    <div class="text-sm text-gray-500 mt-1">Anos de Experiência</div>
+                </div>
+                <div>
+                    <div class="font-poppins font-800 text-3xl md:text-4xl text-primary"><span class="counter" data-target="98">0</span>%</div>
+                    <div class="text-sm text-gray-500 mt-1">Clientes Satisfeitos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+        <span class="text-xs text-gray-500 uppercase tracking-widest">Scroll</span>
+        <iconify-icon icon="lucide:chevron-down" width="20" style="color:#FF6B00"></iconify-icon>
+    </div>
+</section>
+
+<!-- Preview Serviços -->
+<section class="py-24 md:py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 fade-up">
+            <div class="inline-flex items-center gap-2 mb-4 justify-center">
+                <div class="gold-line"></div>
+                <span class="text-sm font-semibold text-primary uppercase tracking-widest">Nossos Serviços</span>
+                <div class="gold-line"></div>
+            </div>
+            <h2 class="font-poppins font-700 text-3xl md:text-4xl lg:text-5xl tracking-tight mb-4">
+                Soluções em <span class="text-primary">Móveis Planejados</span>
+            </h2>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">Oferecemos soluções completas para transformar qualquer ambiente.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="service-card glass-light rounded-2xl p-8 fade-up" style="transition-delay:.1s">
+                <div class="service-icon w-14 h-14 rounded-xl bg-dark-3 flex items-center justify-center mb-6">
+                    <iconify-icon icon="lucide:home" width="28" style="color:#FF6B00"></iconify-icon>
+                </div>
+                <h3 class="font-poppins font-600 text-xl mb-3">Móveis Residenciais</h3>
+                <p class="text-gray-400 leading-relaxed">Móveis planejados para cada cômodo da sua casa, com design exclusivo.</p>
+            </div>
+            <div class="service-card glass-light rounded-2xl p-8 fade-up" style="transition-delay:.2s">
+                <div class="service-icon w-14 h-14 rounded-xl bg-dark-3 flex items-center justify-center mb-6">
+                    <iconify-icon icon="lucide:building-2" width="28" style="color:#FF6B00"></iconify-icon>
+                </div>
+                <h3 class="font-poppins font-600 text-xl mb-3">Móveis Corporativos</h3>
+                <p class="text-gray-400 leading-relaxed">Soluções profissionais para escritórios com ergonomia e sofisticação.</p>
+            </div>
+            <div class="service-card glass-light rounded-2xl p-8 fade-up" style="transition-delay:.3s">
+                <div class="service-icon w-14 h-14 rounded-xl bg-dark-3 flex items-center justify-center mb-6">
+                    <iconify-icon icon="lucide:cooking-pot" width="28" style="color:#FF6B00"></iconify-icon>
+                </div>
+                <h3 class="font-poppins font-600 text-xl mb-3">Cozinhas Planejadas</h3>
+                <p class="text-gray-400 leading-relaxed">Cozinhas funcionais e modernas, otimizando cada centímetro.</p>
+            </div>
+        </div>
+        <div class="text-center mt-12 fade-up">
+            <a href="servicos.html" class="btn-outline text-primary px-8 py-3 rounded-full font-semibold inline-flex items-center gap-2">
+                Ver Todos os Serviços <iconify-icon icon="lucide:arrow-right" width="18"></iconify-icon>
+            </a>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider max-w-7xl mx-auto"></div>
+
+<!-- Preview Galeria -->
+<section class="py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 fade-up">
+            <div class="inline-flex items-center gap-2 mb-4 justify-center">
+                <div class="gold-line"></div>
+                <span class="text-sm font-semibold text-primary uppercase tracking-widest">Galeria</span>
+                <div class="gold-line"></div>
+            </div>
+            <h2 class="font-poppins font-700 text-3xl md:text-4xl lg:text-5xl tracking-tight mb-4">
+                Últimos <span class="text-primary">Projetos</span>
+            </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="gallery-item rounded-2xl scale-in" style="transition-delay:.1s">
+                <img src="https://picsum.photos/seed/kitchen-white-marble/700/500.jpg" alt="Cozinha" class="w-full rounded-2xl object-cover" style="aspect-ratio:7/5">
+                <div class="gallery-overlay rounded-2xl">
+                    <div><h4 class="font-poppins font-600 text-lg">Cozinha Moderna</h4><p class="text-sm text-gray-400">Projeto residencial</p></div>
+                </div>
+            </div>
+            <div class="gallery-item rounded-2xl scale-in" style="transition-delay:.2s">
+                <img src="https://picsum.photos/seed/bedroom-wardrobe-oak/700/500.jpg" alt="Quarto" class="w-full rounded-2xl object-cover" style="aspect-ratio:7/5">
+                <div class="gallery-overlay rounded-2xl">
+                    <div><h4 class="font-poppins font-600 text-lg">Quarto Planejado</h4><p class="text-sm text-gray-400">Guarda-roupa sob medida</p></div>
+                </div>
+            </div>
+            <div class="gallery-item rounded-2xl scale-in" style="transition-delay:.3s">
+                <img src="https://picsum.photos/seed/office-desk-minimal/700/500.jpg" alt="Escritório" class="w-full rounded-2xl object-cover" style="aspect-ratio:7/5">
+                <div class="gallery-overlay rounded-2xl">
+                    <div><h4 class="font-poppins font-600 text-lg">Escritório Corporativo</h4><p class="text-sm text-gray-400">Móveis profissionais</p></div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-12 fade-up">
+            <a href="projetos.html" class="btn-outline text-primary px-8 py-3 rounded-full font-semibold inline-flex items-center gap-2">
+                Ver Galeria Completa <iconify-icon icon="lucide:arrow-right" width="18"></iconify-icon>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary/10 via-dark to-gold/5"></div>
+    <div class="max-w-7xl mx-auto px-6 relative text-center fade-up">
+        <h2 class="font-poppins font-700 text-3xl md:text-4xl lg:text-5xl tracking-tight mb-4">
+            Pronto para transformar seu <span class="text-primary">ambiente</span>?
+        </h2>
+        <p class="text-gray-400 text-lg max-w-xl mx-auto mb-8">Solicite um orçamento gratuito e descubra como podemos criar móveis perfeitos para você.</p>
+        <div class="flex flex-wrap gap-4 justify-center">
+            <a href="contato.html" class="btn-primary text-white px-10 py-4 rounded-full font-semibold text-lg inline-flex items-center gap-2">
+                <iconify-icon icon="lucide:message-square" width="20"></iconify-icon> Solicitar Orçamento
+            </a>
+            <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20para%20móveis%20planejados." target="_blank" class="btn-outline text-primary px-10 py-4 rounded-full font-semibold text-lg inline-flex items-center gap-2">
+                <iconify-icon icon="lucide:phone" width="20"></iconify-icon> WhatsApp
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-white/5 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div>
+                <a href="index.html" class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-gold flex items-center justify-center">
+                        <iconify-icon icon="lucide:home" width="20" style="color:#fff"></iconify-icon>
+                    </div>
+                    <div>
+                        <span class="font-poppins font-800 text-xl text-white tracking-tight">RISE WISE</span>
+                        <span class="block text-[10px] tracking-[.2em] uppercase text-primary font-medium -mt-1">Móveis Planejados</span>
+                    </div>
+                </a>
+                <p class="text-gray-500 text-sm leading-relaxed mb-6">Transformamos madeira em ambientes incríveis. Qualidade, precisão e acabamento profissional.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-10 h-10 rounded-lg bg-dark-3 flex items-center justify-center hover:bg-primary transition-colors" aria-label="Instagram"><iconify-icon icon="lucide:instagram" width="18" style="color:#fff"></iconify-icon></a>
+                    <a href="#" class="w-10 h-10 rounded-lg bg-dark-3 flex items-center justify-center hover:bg-primary transition-colors" aria-label="Facebook"><iconify-icon icon="lucide:facebook" width="18" style="color:#fff"></iconify-icon></a>
+                    <a href="#" class="w-10 h-10 rounded-lg bg-dark-3 flex items-center justify-center hover:bg-primary transition-colors" aria-label="YouTube"><iconify-icon icon="lucide:youtube" width="18" style="color:#fff"></iconify-icon></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-poppins font-600 text-white mb-6">Navegação</h4>
+                <ul class="space-y-3">
+                    <li><a href="index.html" class="text-gray-500 hover:text-primary transition-colors text-sm">Home</a></li>
+                    <li><a href="sobre.html" class="text-gray-500 hover:text-primary transition-colors text-sm">Sobre Nós</a></li>
+                    <li><a href="servicos.html" class="text-gray-500 hover:text-primary transition-colors text-sm">Serviços</a></li>
+                    <li><a href="projetos.html" class="text-gray-500 hover:text-primary transition-colors text-sm">Projetos</a></li>
+                    <li><a href="contato.html" class="text-gray-500 hover:text-primary transition-colors text-sm">Contato</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-poppins font-600 text-white mb-6">Contato</h4>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3"><iconify-icon icon="lucide:map-pin" width="18" style="color:#FF6B00;margin-top:2px"></iconify-icon><span class="text-gray-500 text-sm">Rua da Fabricação, 123<br>Distrito Industrial - São Paulo/SP</span></li>
+                    <li class="flex items-center gap-3"><iconify-icon icon="lucide:phone" width="18" style="color:#FF6B00"></iconify-icon><span class="text-gray-500 text-sm">(11) 99999-9999</span></li>
+                    <li class="flex items-center gap-3"><iconify-icon icon="lucide:mail" width="18" style="color:#FF6B00"></iconify-icon><span class="text-gray-500 text-sm">contato@risewise.com.br</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-poppins font-600 text-white mb-6">Horário</h4>
+                <ul class="space-y-3">
+                    <li class="flex justify-between text-sm"><span class="text-gray-500">Seg - Sex</span><span class="text-gray-300">08h - 18h</span></li>
+                    <li class="flex justify-between text-sm"><span class="text-gray-500">Sábado</span><span class="text-gray-300">08h - 12h</span></li>
+                    <li class="flex justify-between text-sm"><span class="text-gray-500">Domingo</span><span class="text-gray-400">Fechado</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/5 pt-8 text-center">
+            <p class="text-gray-600 text-sm">&copy; 2025 Rise Wise Móveis Planejados. Todos os direitos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp -->
+<a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20para%20móveis%20planejados." target="_blank" class="whatsapp-btn fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full bg-[#25D366] flex items-center justify-center shadow-2xl hover:scale-110 transition-transform" aria-label="WhatsApp">
+    <iconify-icon icon="lucide:message-circle" width="30" style="color:#fff"></iconify-icon>
+</a>
+
+<script>
+    // Loading
+    window.addEventListener('load', () => { setTimeout(() => { document.getElementById('loading-screen').classList.add('hidden'); }, 2200); });
+
+    // Navbar
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.style.background = window.scrollY > 50 ? 'rgba(17,17,17,.95)' : 'transparent';
+        navbar.style.backdropFilter = window.scrollY > 50 ? 'blur(12px)' : 'none';
+        navbar.style.borderBottom = window.scrollY > 50 ? '1px solid rgba(255,255,255,.05)' : 'none';
+    });
+
+    // Mobile menu
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let menuOpen = false;
+    mobileToggle.addEventListener('click', () => {
+        menuOpen = !menuOpen;
+        mobileMenu.classList.toggle('hidden');
+        mobileToggle.innerHTML = menuOpen ? '<iconify-icon icon="lucide:x" width="28"></iconify-icon>' : '<iconify-icon icon="lucide:menu" width="28"></iconify-icon>';
+    });
+    document.querySelectorAll('#mobile-menu a').forEach(l => l.addEventListener('click', () => { mobileMenu.classList.add('hidden'); menuOpen = false; mobileToggle.innerHTML = '<iconify-icon icon="lucide:menu" width="28"></iconify-icon>'; }));
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: .1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.fade-up,.fade-left,.fade-right,.scale-in').forEach(el => observer.observe(el));
+
+    // Counters
+    const counters = document.querySelectorAll('.counter');
+    const cObs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { const t = +e.target.dataset.target; let c = 0; const inc = t / 60; const timer = setInterval(() => { c += inc; if (c >= t) { e.target.textContent = t; clearInterval(timer); } else e.target.textContent = Math.floor(c); }, 30); cObs.unobserve(e.target); } }); }, { threshold: .5 });
+    counters.forEach(c => cObs.observe(c));
+</script>
+</body>
+</html>

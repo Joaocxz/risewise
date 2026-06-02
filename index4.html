@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Galeria de projetos da Rise Wise - Cozinhas, quartos, escritórios, closets e salas personalizadas.">
+    <title>Projetos | Rise Wise Móveis Planejados</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#FF6B00','primary-dark':'#CC5500',dark:'#111111','dark-2':'#1E1E1E','dark-3':'#2A2A2A',gold:'#D4A843'},fontFamily:{poppins:['Poppins','sans-serif'],inter:['Inter','sans-serif']}}}}</script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Inter',sans-serif;background:#111;color:#fff;overflow-x:hidden}
+        .fade-up{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}.fade-up.visible{opacity:1;transform:translateY(0)}
+        .scale-in{opacity:0;transform:scale(.92);transition:opacity .6s,transform .6s}.scale-in.visible{opacity:1;transform:scale(1)}
+        .glass-light{background:rgba(255,255,255,.04);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.06)}
+        .glass{background:rgba(30,30,30,.6);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}
+        .btn-primary{background:linear-gradient(135deg,#FF6B00,#CC5500);box-shadow:0 4px 20px rgba(255,107,0,.3);transition:all .3s}.btn-primary:hover{box-shadow:0 6px 30px rgba(255,107,0,.5);transform:translateY(-2px)}
+        .btn-outline{border:2px solid rgba(255,107,0,.5);transition:all .3s}.btn-outline:hover{background:rgba(255,107,0,.1);border-color:#FF6B00;transform:translateY(-2px)}
+        .gold-line{width:60px;height:3px;background:linear-gradient(90deg,#FF6B00,#D4A843);border-radius:2px}
+        .nav-link{position:relative}.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:#FF6B00;transition:width .3s}.nav-link:hover::after{width:100%}
+        .nav-active{color:#FF6B00!important}.nav-active::after{width:100%!important}
+        .whatsapp-btn{animation:whatsappPulse 2s ease-in-out infinite}@keyframes whatsappPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 15px rgba(37,211,102,0)}}
+        .gallery-item{overflow:hidden;cursor:pointer;position:relative;transition:all .4s}.gallery-item:hover{transform:scale(1.02)}.gallery-item img{transition:transform .6s}.gallery-item:hover img{transform:scale(1.1)}
+        .gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,17,.9) 0%,transparent 60%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:24px}.gallery-item:hover .gallery-overlay{opacity:1}
+        .filter-btn{transition:all .3s}.filter-btn.active{background:linear-gradient(135deg,#FF6B00,#CC5500);color:#fff;border-color:transparent}
+        .modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s}.modal-overlay.active{opacity:1;visibility:visible}
+        .modal-content{max-width:90vw;max-height:85vh;transform:scale(.9);transition:transform .3s}.modal-overlay.active .modal-content{transform:scale(1)}
+        ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#111}::-webkit-scrollbar-thumb{background:#FF6B00;border-radius:10px}
+    </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-dark/95" style="backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05)">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-gold flex items-center justify-center"><iconify-icon icon="lucide:home" width="20" style="color:#fff"></iconify-icon></div><div><span class="font-poppins font-800 text-xl text-white tracking-tight">RISE WISE</span><span class="block text-[10px] tracking-[.2em] uppercase text-primary font-medium -mt-1">Móveis Planejados</span></div></a>
+        <div class="hidden lg:flex items-center gap-8">
+            <a href="index.html" class="nav-link text-sm font-medium text-gray-300 hover:text-primary">Home</a>
+            <a href="sobre.html" class="nav-link text-sm font-medium text-gray-300 hover:text-primary">Sobre</a>
+            <a href="servicos.html" class="nav-link text-sm font-medium text-gray-300 hover:text-primary">Serviços</a>
+            <a href="projetos.html" class="nav-link nav-active text-sm font-medium text-gray-300 hover:text-primary">Projetos</a>
+            <a href="contato.html" class="btn-primary text-white px-6 py-2.5 rounded-full text-sm font-semibold">Solicitar Orçamento</a>
+        </div>
+        <button id="mobile-toggle" class="lg:hidden text-white p-2"><iconify-icon icon="lucide:menu" width="28"></iconify-icon></button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden hidden glass"><div class="px-6 py-6 flex flex-col gap-4"><a href="index.html" class="text-gray-300 hover:text-primary py-2">Home</a><a href="sobre.html" class="text-gray-300 hover:text-primary py-2">Sobre</a><a href="servicos.html" class="text-gray-300 hover:text-primary py-2">Serviços</a><a href="projetos.html" class="text-primary py-2 font-medium">Projetos</a><a href="contato.html" class="btn-primary text-white px-6 py-3 rounded-full text-sm font-semibold text-center mt-2">Solicitar Orçamento</a></div></div>
+</nav>
+
+<!-- Header -->
+<section class="pt-32 pb-16 relative overflow-hidden">
+    <img src="https://picsum.photos/seed/luxury-interior-design/1920/600.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20">
+    <div class="absolute inset-0 bg-gradient-to-b from-dark/80 to-dark"></div>
+    <div class="relative max-w-7xl mx-auto px-6 text-center">
+        <div class="inline-flex items-center gap-2 mb-4 justify-center"><div class="gold-line"></div><span class="text-sm font-semibold text-primary uppercase tracking-widest">Portfólio</span><div class="gold-line"></div></div>
+        <h1 class="font-poppins font-800 text-4xl md:text-5xl lg:text-6xl tracking-tight">Nossos <span class="text-primary">Projetos</span></h1>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto mt-4">Conheça alguns dos ambientes que transformamos com nossos móveis planejados.</p>
+    </div>
+</section>
+
+<!-- Filter -->
+<section class="pb-8">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-wrap gap-3 justify-center fade-up">
+            <button class="filter-btn active px-6 py-2.5 rounded-full border border-white/10 text-sm font-medium" data-filter="all">Todos</button>
+            <button class="filter-btn px-6 py-2.5 rounded-full border border-white/10 text-sm font-medium text-gray-400 hover:text-white" data-filter="cozinha">Cozinhas</button>
+            <button class="filter-btn px-6 py-2.5 rounded-full border border-white/10 text-sm font-medium text-gray-400 hover:text-white" data-filter="quarto">Quartos</button>
+            <button class="filter-btn px-6 py-2.5 rounded-full border border-white/10 text-sm font-medium text-gray-400 hover:text-white" data-filter="escritorio">Escritórios</button>
+            <button class="filter-btn px-6 py-2.5 rounded-full border border-white/10 text-sm font-medium text-gray-400 hover:text-white" data-filter="sala">Salas</button>
+            <button class="filter-btn px-6 py-2.5 rounded-full border border-white/10 text-sm font-medium text-gray-400 hover:text-white" data-filter="closet">Closets</button>
+        </div>
+    </div>
+</section>
+
+<!-- Galeria -->
+<section class="py-8 md:py-16">
+    <div class="max-w-7xl mx-auto px-6">
+        <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="gallery-item rounded-2xl scale-in gallery-card" data-category="cozinha" onclick="openModal('https://picsum.photos/seed/kitchen-modern-marble/1200/800.jpg','Cozinha Moderna com Ilha')" style="transition-delay:.1s">
+                <img src="https://picsum.photos/seed/kitchen-modern-marble/700/500.jpg" alt="Cozinha Moderna" class="w-full rounded-2xl object-cover" style="aspect-ratio:7/5">
+                <div class="gallery-overlay rounded-2xl"><div><h4 class="font-poppins font-600 text-lg">Cozinha Moderna com Ilha</h4><p class="text-sm text-gray-400">Projeto residencial completo</p></div></div>
+            </div>
+            <div class="gallery-item rounded-2xl scale-in gallery-card" data-category="quarto" onclick="openModal('https://picsum.photos/seed/bedroom-closet-wood/1200/800.jpg','Suíte Master')" style="transition-delay:.15s">
+                <img src="https://picsum.photos/seed/bedroom-closet-wood/700/500.jpg" alt="Quarto Planejado" class="w-full rounded-2xl object-cover" style="aspect-ratio:7/5">
+                <div class="gallery-overlay rounded-2xl"><div><h4 class="font-poppins font-600 text-lg">Suíte Master</h4><p class="text-sm text-gray-400">Guarda-roupa e cama sob medida</p></div></div>
+            </div>
+            <div class="gallery-item rounded-2xl scale-in gallery-card" data-category="escritorio" onclick="openModal('https://picsum.photos/seed/corporate-office-wood/1200/800.jpg','Escritório Executivo')" style="transition-delay:.2s">
+                <img src="https://picsum.photos/seed/corporate-office-wood/700/500.jpg" alt="Escritório" class="w-full rounded-2xl object-cover" style="aspect-ratio:7/5">
+                <div class="gallery-overlay rounded-2xl"><div><h4 class="font-poppins font-600 text-lg">Escritório Executivo</h4><p class="text-sm text-gray-400">Móveis corporativos premium</p></div></div>
+            </div>
+            <div class="gallery-item rounded-2xl scale-in gallery-card" data-category="sala" onclick="openModal('https://picsum.photos/seed/living-tv-panel-dark/1200/800.jpg','Sala de Estar')" style="transition-delay:.25s">
+                <img src="https://picsum.photos/seed/living-tv-panel-dark/700/500.jpg" alt="Sala Personalizada" class="w-full rounded-2xl object-cover" style="aspect-ratio:7/5">
+                <div class="gallery-overlay rounded-2xl"><div><h4 class="font-poppins font-600 text-lg">Sala de Estar</h4><p class="text-sm text-gray-400">Painel e estante exclusivos</p></div></div>
+            </div>
+            <div class="gallery-item rounded-2xl scale-in gallery-card" data-category="closet" onclick="openModal('https://picsum.photos/seed/walk-in-closet-luxury/1200/800.jpg','Closet de Luxo')" style="transition-delay:.3s">
+                <img src="https://picsum.photos/seed/walk-in-closet-luxury/700/500.jpg" alt="Closet de Luxo" class="w-full rounded-2xl object-cover" style="aspect-ratio:7/5">
+                <div class="gallery-overlay rounded-2xl"><div><h4 class="font-poppins font-600 text-lg">Closet de Luxo</h4><p class="text-sm text-gray-400">Projeto premium completo</p></div></div>
+            </div>
+            <div class="gallery-item rounded-2xl scale-in gallery-card" data-category="cozinha" onclick="openModal('https://picsum.photos/seed/kitchen-gourmet-outdoor/1200/800.jpg','Cozinha Gourmet')" style="transition-delay:.35s">
+                <img src="https://picsum.photos/seed/kitchen-gourmet-outdoor/700/500.jpg" alt="Cozinha Gourmet" class="w-full rounded-2xl object-cover" style="aspect-ratio:7/5">
+                <div class="gallery-overlay rounded-2xl"><div><h4 class="font-poppins font-600 text-lg">Cozinha Gourmet</h4><p class="text-sm text-gray-400">Área de lazer completa</p></div></div>
+            </div>
+            <div class="gallery-item rounded-2xl scale-in gallery-card" data-category="quarto" onclick="openModal('https://picsum.photos/seed/youth-bedroom-desk/1200/800.jpg','Quarto Jovem')" style="transition-delay:.4s">
+                <img src="https://picsum.photos/seed/youth-bedroom-desk/700/500.jpg" alt="Quarto Jovem" class="w-full rounded-2xl object-cover" style="aspect-ratio:7/5">
+                <div class="gallery-overlay rounded-2xl"><div><h4 class="font-poppins font-600 text-lg">Quarto Jovem</h4><p class="text-sm text-gray-400">Escritório e cama multifuncional</p></div></div>
+            </div>
+            <div class="gallery-item rounded-2xl scale-in gallery-card" data-category="escritorio" onclick="openModal('https://picsum.photos/seed/home-office-shelves/1200/800.jpg','Home Office')" style="transition-delay:.45s">
+                <img src="https://picsum.photos/seed/home-office-shelves/700/500.jpg" alt="Home Office" class="w-full rounded-2xl object-cover" style="aspect-ratio:7/5">
+                <div class="gallery-overlay rounded-2xl"><div><h4 class="font-poppins font-600 text-lg">Home Office</h4><p class="text-sm text-gray-400">Praticidade e elegância</p></div></div>
+            </div>
+            <div class="gallery-item rounded-2xl scale-in gallery-card" data-category="sala" onclick="openModal('https://picsum.photos/seed/dining-room-elegant-dark/1200/800.jpg','Sala de Jantar')" style="transition-delay:.5s">
+                <img src="https://picsum.photos/seed/dining-room-elegant-dark/700/500.jpg" alt="Sala de Jantar" class="w-full rounded-2xl object-cover" style="aspect-ratio:7/5">
+                <div class="gallery-overlay rounded-2xl"><div><h4 class="font-poppins font-600 text-lg">Sala de Jantar</h4><p class="text-sm text-gray-400">Elegância e funcionalidade</p></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Depoimentos -->
+<section class="py-24 md:py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 fade-up">
+            <div class="inline-flex items-center gap-2 mb-4 justify-center"><div class="gold-line"></div><span class="text-sm font-semibold text-primary uppercase tracking-widest">Depoimentos</span><div class="gold-line"></div></div>
+            <h2 class="font-poppins font-700 text-3xl md:text-4xl tracking-tight mb-4">O que nossos <span class="text-primary">clientes</span> dizem</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="glass-light rounded-2xl p-8 fade-up" style="transition-delay:.1s">
+                <div class="flex items-center gap-1 mb-4"><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon></div>
+                <p class="text-gray-300 leading-relaxed mb-6">"A Rise Wise transformou nossa cozinha completamente! O projeto 3D nos ajudou a visualizar tudo antes, e o resultado final ficou ainda melhor do que esperávamos."</p>
+                <div class="flex items-center gap-4">
+                    <img src="https://picsum.photos/seed/person-maria-s/80/80.jpg" alt="Maria Silva" class="w-12 h-12 rounded-full object-cover border-2 border-primary/30">
+                    <div><div class="font-poppins font-600">Maria Silva</div><div class="text-sm text-gray-500">São Paulo, SP</div></div>
+                </div>
+            </div>
+            <div class="glass-light rounded-2xl p-8 fade-up" style="transition-delay:.2s">
+                <div class="flex items-center gap-1 mb-4"><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon></div>
+                <p class="text-gray-300 leading-relaxed mb-6">"O closet que a Rise Wise fez para mim é um sonho realizado! Cada detalhe foi pensado com carinho. A qualidade dos materiais é visível e o acabamento é de primeiro mundo."</p>
+                <div class="flex items-center gap-4">
+                    <img src="https://picsum.photos/seed/person-ana-c/80/80.jpg" alt="Ana Costa" class="w-12 h-12 rounded-full object-cover border-2 border-primary/30">
+                    <div><div class="font-poppins font-600">Ana Costa</div><div class="text-sm text-gray-500">Santos, SP</div></div>
+                </div>
+            </div>
+            <div class="glass-light rounded-2xl p-8 fade-up" style="transition-delay:.3s">
+                <div class="flex items-center gap-1 mb-4"><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon></div>
+                <p class="text-gray-300 leading-relaxed mb-6">"Precisava de móveis corporativos para nosso escritório e a Rise Wise entregou além das expectativas. Profissionalismo do início ao fim!"</p>
+                <div class="flex items-center gap-4">
+                    <img src="https://picsum.photos/seed/person-roberto-a/80/80.jpg" alt="Roberto Almeida" class="w-12 h-12 rounded-full object-cover border-2 border-primary/30">
+                    <div><div class="font-poppins font-600">Roberto Almeida</div><div class="text-sm text-gray-500">Campinas, SP</div></div>
+                </div>
+            </div>
+            <div class="glass-light rounded-2xl p-8 fade-up" style="transition-delay:.4s">
+                <div class="flex items-center gap-1 mb-4"><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon><iconify-icon icon="lucide:star" width="18" style="color:#D4A843"></iconify-icon></div>
+                <p class="text-gray-300 leading-relaxed mb-6">"Já é o terceiro projeto que faço com a Rise Wise. Guarda-roupa, cozinha e agora o home theater. Confiança total na equipe!"</p>
+                <div class="flex items-center gap-4">
+                    <img src="https://picsum.photos/seed/person-carlos-m/80/80.jpg" alt="Carlos Mendes" class="w-12 h-12 rounded-full object-cover border-2 border-primary/30">
+                    <div><div class="font-poppins font-600">Carlos Mendes</div><div class="text-sm text-gray-500">São Paulo, SP</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary/10 via-dark to-gold/5"></div>
+    <div class="max-w-7xl mx-auto px-6 relative text-center fade-up">
+        <h2 class="font-poppins font-700 text-3xl md:text-4xl tracking-tight mb-4">Gostou dos nossos projetos?</h2>
+        <p class="text-gray-400 text-lg max-w-xl mx-auto mb-8">Solicite um orçamento e transforme seu ambiente também.</p>
+        <a href="contato.html" class="btn-primary text-white px-10 py-4 rounded-full font-semibold text-lg inline-flex items-center gap-2"><iconify-icon icon="lucide:message-square" width="20"></iconify-icon> Solicitar Orçamento</a>
+    </div>
+</section>
+
+<!-- Modal -->
+<div id="image-modal" class="modal-overlay" onclick="closeModal(event)">
+    <button onclick="closeModal()" class="absolute top-6 right-6 text-white/70 hover:text-white transition-colors z-10"><iconify-icon icon="lucide:x" width="32"></iconify-icon></button>
+    <div class="modal-content text-center">
+        <img id="modal-image" src="" alt="" class="rounded-2xl shadow-2xl max-w-full max-h-[75vh] object-contain">
+        <p id="modal-caption" class="font-poppins font-600 text-xl mt-4 text-white"></p>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="border-t border-white/5 pt-16 pb-8"><div class="max-w-7xl mx-auto px-6"><div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12"><div><a href="index.html" class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-gold flex items-center justify-center"><iconify-icon icon="lucide:home" width="20" style="color:#fff"></iconify-icon></div><div><span class="font-poppins font-800 text-xl text-white tracking-tight">RISE WISE</span><span class="block text-[10px] tracking-[.2em] uppercase text-primary font-medium -mt-1">Móveis Planejados</span></div></a><p class="text-gray-500 text-sm">Transformamos madeira em ambientes incríveis.</p></div><div><h4 class="font-poppins font-600 text-white mb-6">Navegação</h4><ul class="space-y-3"><li><a href="index.html" class="text-gray-500 hover:text-primary text-sm">Home</a></li><li><a href="sobre.html" class="text-gray-500 hover:text-primary text-sm">Sobre</a></li><li><a href="servicos.html" class="text-gray-500 hover:text-primary text-sm">Serviços</a></li><li><a href="projetos.html" class="text-gray-500 hover:text-primary text-sm">Projetos</a></li><li><a href="contato.html" class="text-gray-500 hover:text-primary text-sm">Contato</a></li></ul></div><div><h4 class="font-poppins font-600 text-white mb-6">Contato</h4><ul class="space-y-4"><li class="flex items-center gap-3"><iconify-icon icon="lucide:phone" width="18" style="color:#FF6B00"></iconify-icon><span class="text-gray-500 text-sm">(11) 99999-9999</span></li><li class="flex items-center gap-3"><iconify-icon icon="lucide:mail" width="18" style="color:#FF6B00"></iconify-icon><span class="text-gray-500 text-sm">contato@risewise.com.br</span></li></ul></div><div><h4 class="font-poppins font-600 text-white mb-6">Horário</h4><ul class="space-y-3"><li class="flex justify-between text-sm"><span class="text-gray-500">Seg - Sex</span><span class="text-gray-300">08h - 18h</span></li><li class="flex justify-between text-sm"><span class="text-gray-500">Sábado</span><span class="text-gray-300">08h - 12h</span></li></ul></div></div><div class="border-t border-white/5 pt-8 text-center"><p class="text-gray-600 text-sm">&copy; 2025 Rise Wise Móveis Planejados. Todos os direitos reservados.</p></div></div></footer>
+
+<a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento%20para%20móveis%20planejados." target="_blank" class="whatsapp-btn fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full bg-[#25D366] flex items-center justify-center shadow-2xl hover:scale-110 transition-transform" aria-label="WhatsApp"><iconify-icon icon="lucide:message-circle" width="30" style="color:#fff"></iconify-icon></a>
+
+<script>
+    // Mobile menu
+    const mt=document.getElementById('mobile-toggle'),mm=document.getElementById('mobile-menu');let mo=false;mt.addEventListener('click',()=>{mo=!mo;mm.classList.toggle('hidden');mt.innerHTML=mo?'<iconify-icon icon="lucide:x" width="28"></iconify-icon>':'<iconify-icon icon="lucide:menu" width="28"></iconify-icon>'});document.querySelectorAll('#mobile-menu a').forEach(l=>l.addEventListener('click',()=>{mm.classList.add('hidden');mo=false;mt.innerHTML='<iconify-icon icon="lucide:menu" width="28"></iconify-icon>'}));
+
+    // Scroll animations
+    const obs=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1,rootMargin:'0px 0px -50px 0px'});document.querySelectorAll('.fade-up,.scale-in').forEach(el=>obs.observe(el));
+
+    // Filter
+    document.querySelectorAll('.filter-btn').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+            document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter=btn.dataset.filter;
+            document.querySelectorAll('.gallery-card').forEach(card=>{
+                if(filter==='all'||card.dataset.category===filter){
+                    card.style.display='';card.classList.add('visible');
+                } else {
+                    card.style.display='none';
+                }
+            });
+        });
+    });
+
+    // Modal
+    function openModal(src,cap){const m=document.getElementById('image-modal');document.getElementById('modal-image').src=src;document.getElementById('modal-caption').textContent=cap;m.classList.add('active');document.body.style.overflow='hidden';}
+    function closeModal(e){if(e&&e.target!==e.currentTarget&&!e.target.closest('button'))return;document.getElementById('image-modal').classList.remove('active');document.body.style.overflow='';}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
